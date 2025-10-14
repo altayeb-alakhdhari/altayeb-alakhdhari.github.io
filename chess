@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بطولة الشطرنج 2025 | Chess Competition</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            background-attachment: fixed;
+            min-height: 100vh;
+            padding: 40px 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Animated background chess pieces */
+        body::before {
+            content: '♔ ♕ ♖ ♗ ♘ ♙';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            font-size: 100px;
+            color: rgba(255, 255, 255, 0.03);
+            letter-spacing: 60px;
+            line-height: 200px;
+            animation: float 20s infinite linear;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-30px);
+            }
+
+            100% {
+                transform: translateY(0);
+            }
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Header Section */
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            animation: slideDown 0.8s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .logo {
+            font-size: 80px;
+            margin-bottom: 20px;
+            animation: pulse 2s infinite;
+            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        h1 {
+            color: #ffffff;
+            font-size: 42px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            text-shadow: 2px 4px 8px rgba(0, 0, 0, 0.3);
+            letter-spacing: 1px;
+        }
+
+        .subtitle {
+            color: rgba(255, 255, 255, 0.95);
+            font-size: 18px;
+            font-weight: 300;
+            text-shadow: 1px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Info Card */
+        .info-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            animation: fadeIn 1s ease-out 0.3s both;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .info-card h2 {
+            color: #667eea;
+            font-size: 24px;
+            margin-bottom: 15px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .info-card p {
+            color: #555;
+            line-height: 1.8;
+            font-size: 16px;
+            margin-bottom: 15px;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+            margin-top: 10px;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(102, 126, 234, 0.6);
+        }
+
+        /* Form Container */
+        .form-container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.25);
+            animation: fadeIn 1s ease-out 0.6s both;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.4s ease;
+        }
+
+        .form-container:hover {
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+            transform: translateY(-5px);
+        }
+
+        .form-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .form-header h2 {
+            color: #333;
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .form-header p {
+            color: #666;
+            font-size: 16px;
+        }
+
+        /* Iframe Styling */
+        iframe {
+            width: 100%;
+            height: 1100px;
+            border: none;
+            border-radius: 12px;
+            background: white;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            color: white;
+            animation: fadeIn 1s ease-out 0.9s both;
+        }
+
+        .footer p {
+            margin: 10px 0;
+            font-size: 14px;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+        }
+
+        .footer a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+            border-bottom: 2px solid transparent;
+            transition: border-color 0.3s ease;
+        }
+
+        .footer a:hover {
+            border-bottom-color: #fff;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 32px;
+            }
+
+            .logo {
+                font-size: 60px;
+            }
+
+            .form-container,
+            .info-card {
+                padding: 25px;
+            }
+
+            iframe {
+                height: 900px;
+            }
+
+            .subtitle {
+                font-size: 16px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 26px;
+            }
+
+            .logo {
+                font-size: 50px;
+            }
+
+            .form-container,
+            .info-card {
+                padding: 20px;
+            }
+
+            iframe {
+                height: 800px;
+            }
+        }
+
+        /* Loading Animation */
+        .loading {
+            text-align: center;
+            padding: 20px;
+            color: #667eea;
+            font-weight: 600;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="logo">♔</div>
+            <h1>بطولة الشطرنج 2025</h1>
+            <p class="subtitle">Chess Championship 2025</p>
+        </div>
+
+        <!-- Info Card -->
+        <div class="info-card">
+            <h2>📋 معلومات مهمة</h2>
+            <p><strong>متطلبات التسجيل:</strong></p>
+            <p>• يجب أن يكون لديك حساب على Chess.com للمشاركة في البطولة</p>
+            <p>• إذا لم يكن لديك حساب، يمكنك إنشاء واحد بسهولة من خلال الرابط أدناه</p>
+            <p>• تأكد من صحة جميع البيانات المدخلة قبل الإرسال</p>
+            <a href="https://support.chess.com/en/articles/8584217-how-do-i-create-a-chess-com-account" target="_blank"
+                class="btn-primary">
+                كيفية إنشاء حساب Chess.com ⚡
+            </a>
+        </div>
+
+        <!-- Form Container -->
+        <div class="form-container">
+            <div class="form-header">
+                <h2>استمارة التسجيل</h2>
+                <p>الرجاء ملء جميع الحقول المطلوبة</p>
+            </div>
+
+            <iframe
+                src="https://docs.google.com/forms/d/e/1FAIpQLSeVYmoybVeRWvqqj2EzI4gDdh1H2H2MwOM6pSO63lHycWMduA/viewform?embedded=true"
+                frameborder="0" marginheight="0" marginwidth="0">
+                <div class="loading">جاري التحميل...</div>
+            </iframe>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>© 2025 بطولة الشطرنج المدرسية. جميع الحقوق محفوظة.</p>
+            <p>
+                <a href="mailto:contact@chessschool.com">تواصل معنا</a> |
+                <a href="https://www.chess.com" target="_blank">Chess.com</a>
+            </p>
+            <p style="margin-top: 15px; font-size: 13px; opacity: 0.8;">
+                نتمنى لكم التوفيق في البطولة! 🏆
+            </p>
+        </div>
+    </div>
+</body>
+
+</html>
