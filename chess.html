@@ -316,8 +316,45 @@
             <div class="logo">
                 <img src="logo.jpg" alt="Logo" width="117" height="166" />
             </div>
-            <h1>بطولة الشطرنج 2025</h1>
-            <p class="subtitle">Chess Championship 2025</p>
+            <h1>بطولة الشطرنج 2026</h1>
+            <p class="subtitle">Chess Championship 2026</p>
+        </div>
+
+        <!-- Organizers Card -->
+        <div class="info-card">
+            <h2>👥 المنظمون</h2>
+            <div style="text-align: center;">
+                <div id="organizerDisplay"
+                    style="font-size: 20px; font-weight: 600; color: #2d3436; min-height: 40px; margin: 20px 0; transition: all 0.3s ease;">
+                    اضغط على الزر لعرض المنظمين
+                </div>
+                <button onclick="showNextOrganizer()" class="btn-primary"
+                    style="cursor: pointer; border: none; font-family: 'Cairo', sans-serif;">
+                    عرض المنظم التالي ➜
+                </button>
+            </div>
+        </div>
+
+        <!-- Sponsors Card -->
+        <div class="info-card">
+            <h2>🏆 الرعاة الرسميون</h2>
+            <div style="text-align: center; margin-top: 25px;">
+                <div
+                    style="background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%); padding: 20px; border-radius: 15px; margin-bottom: 15px; box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3);">
+                    <p
+                        style="color: #000; font-weight: 600; font-size: 14px; margin-bottom: 10px; letter-spacing: 1px;">
+                        ⭐ راعي ذهبي ⭐</p>
+                    <div
+                        style="background: white; padding: 20px; border-radius: 10px; margin-bottom: 10px; min-height: 120px; display: flex; align-items: center; justify-content: center;">
+                        <!-- ضع شعار جماعة النظام هنا -->
+                        <img src="logo2.jpg" alt="جماعة النظام"
+                            style="max-width: 150px; max-height: 100px; object-fit: contain;"
+                            onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <p style="display: none; color: #999; font-size: 14px;">الشعار سيظهر هنا</p>
+                    </div>
+                    <h3 style="color: #000; font-size: 22px; font-weight: 700; margin: 0;">جماعة النظام</h3>
+                </div>
+            </div>
         </div>
 
         <!-- Info Card -->
@@ -349,16 +386,38 @@
 
         <!-- Footer -->
         <div class="footer">
-            <p>© 2025 بطولة الشطرنج المدرسية. جميع الحقوق محفوظة.</p>
-            <p>
-                <a href="mailto:contact@chessschool.com">تواصل معنا</a> |
-                <a href="https://www.chess.com" target="_blank">Chess.com</a>
-            </p>
+            <p>© جميع الحقوق محفوظة لنادي الفيصلية للشطرنج 2026.</p>
             <p style="margin-top: 15px; font-size: 13px; opacity: 0.8;">
                 نتمنى لكم التوفيق في البطولة! 🏆
             </p>
         </div>
     </div>
+
+    <script>
+        const organizers = [
+            'البراء القحطاني',
+            'حسين باعقيل',
+            'قصي جاداالله',
+            'طه كدوائي',
+            'الطيب الأخضري'
+        ];
+        let currentIndex = 0;
+
+        function showNextOrganizer() {
+            const display = document.getElementById('organizerDisplay');
+            display.style.opacity = '0';
+
+            setTimeout(() => {
+                display.textContent = `${currentIndex + 1}. ${organizers[currentIndex]}`;
+                display.style.opacity = '1';
+
+                currentIndex++;
+                if (currentIndex >= organizers.length) {
+                    currentIndex = 0;
+                }
+            }, 200);
+        }
+    </script>
 </body>
 
 </html>
